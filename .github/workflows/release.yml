@@ -25,6 +25,17 @@ jobs:
         with:
           source: branch
 
+      - name: Check version matches Cargo.toml
+        env:
+          SEMVER: ${{ steps.semver.outputs.version }}
+        run: |
+          branch_version="${SEMVER#v}"
+          cargo_version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')"
+          if [ "$branch_version" != "$cargo_version" ]; then
+            echo "::error::Branch version '$branch_version' does not match Cargo.toml version '$cargo_version'"
+            exit 1
+          fi
+
       - uses: goodenoughforproduction/gha-github-release@main
         with:
           version: ${{ steps.semver.outputs.version }}
