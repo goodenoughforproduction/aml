@@ -39,4 +39,5 @@ jobs:
       - uses: goodenoughforproduction/gha-github-release@main
         with:
           version: ${{ steps.semver.outputs.version }}
-          recreate-major-version: false
+          create-major-version: true
+          recreate-major-version: true
