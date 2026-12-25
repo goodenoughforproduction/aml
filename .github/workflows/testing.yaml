@@ -1,0 +1,23 @@
+name: Testing
+
+on:
+  push:
+    branches-ignore:
+      - "releases/*"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hustcer/setup-nu@v3
+        with:
+          version: "*"
+
+      - name: Execute unit tests
+        run: nu routines.nu execute_unit_tests
