@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - "releases/*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # git-cliff needs full history and tags
+
+      - uses: goodenoughforproduction/gha-semver@main
+        id: semver
+        with:
+          source: branch
+
+      - uses: goodenoughforproduction/gha-github-release@main
+        with:
+          version: ${{ steps.semver.outputs.version }}
+          recreate-major-version: false
